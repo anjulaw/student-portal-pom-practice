@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <a class="brand" href="dashboard.html"><span class="brand-mark">SP</span><span>Student Portal</span></a>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="dashboard.html" data-nav-link data-testid="nav-dashboard">Dashboard</a>
+        <a href="courses.html" data-nav-link data-testid="nav-courses">Courses</a>
+        <a href="assignments.html" data-nav-link data-testid="nav-assignments">Assignments</a>
+        <a href="reports.html" data-nav-link data-testid="nav-reports">Reports</a>
+        <a href="profile.html" data-nav-link data-testid="nav-profile">Profile</a>
+        <a href="help.html" data-nav-link data-testid="nav-help">Help</a>
+        <a href="index.html" data-sign-out data-testid="nav-sign-out">Sign out</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <div class="page-title">
+        <div>
+          <h1>Learning reports</h1>
+          <p class="muted">Filter progress data, inspect report rows, and verify export actions.</p>
+        </div>
+        <div class="table-actions">
+          <button type="button" data-export-report="csv" data-testid="export-csv-button">Export CSV</button>
+          <button type="button" class="secondary" data-export-report="pdf" data-testid="export-pdf-button">Export PDF</button>
+        </div>
+      </div>
+
+      <section class="grid" aria-label="Report summary">
+        <article class="card" data-testid="report-summary-card">
+          <h2>Attendance</h2>
+          <p class="metric">94%</p>
+          <p class="muted">Last 30 days</p>
+        </article>
+        <article class="card" data-testid="report-summary-card">
+          <h2>Completed lessons</h2>
+          <p class="metric">28</p>
+          <p class="muted">Across all courses</p>
+        </article>
+        <article class="card" data-testid="report-summary-card">
+          <h2>Average score</h2>
+          <p class="metric">81%</p>
+          <p class="muted">Assessment average</p>
+        </article>
+      </section>
+
+      <section class="panel" aria-label="Report filters">
+        <h2>Filters</h2>
+        <div class="toolbar">
+          <div>
+            <label for="report-subject-filter">Subject</label>
+            <select id="report-subject-filter" data-testid="report-subject-filter">
+              <option value="all">All subjects</option>
+              <option value="maths">Mathematics</option>
+              <option value="science">Science</option>
+              <option value="english">English</option>
+              <option value="history">History</option>
+            </select>
+          </div>
+          <div>
+            <label for="report-status-filter">Status</label>
+            <select id="report-status-filter" data-testid="report-status-filter">
+              <option value="all">All statuses</option>
+              <option value="on-track">On track</option>
+              <option value="needs-review">Needs review</option>
+              <option value="excellent">Excellent</option>
+            </select>
+          </div>
+          <div>
+            <label for="report-date-from">From</label>
+            <input id="report-date-from" type="date" value="2026-06-01" data-testid="report-date-from">
+          </div>
+        </div>
+        <p id="report-summary-message" class="message success" data-testid="report-summary-message"></p>
+        <p id="report-action-message" class="message" role="status" data-testid="report-action-message" hidden></p>
+      </section>
+
+      <section class="panel">
+        <h2>Subject progress</h2>
+        <div class="table-wrap">
+          <table aria-label="Subject progress table" data-testid="reports-table">
+            <thead>
+              <tr>
+                <th scope="col">Subject</th>
+                <th scope="col">Lessons</th>
+                <th scope="col">Score</th>
+                <th scope="col">Status</th>
+                <th scope="col">Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-testid="report-row" data-subject="maths" data-status="on-track">
+                <td>Mathematics</td>
+                <td>8 of 10</td>
+                <td>78%</td>
+                <td><span class="status pending">On track</span></td>
+                <td><button type="button" data-toggle-report aria-expanded="false" aria-controls="maths-detail" data-testid="toggle-report-detail">Expand</button></td>
+              </tr>
+              <tr data-testid="report-row" data-subject="science" data-status="excellent">
+                <td>Science</td>
+                <td>7 of 8</td>
+                <td>91%</td>
+                <td><span class="status complete">Excellent</span></td>
+                <td><button type="button" data-toggle-report aria-expanded="false" aria-controls="science-detail" data-testid="toggle-report-detail">Expand</button></td>
+              </tr>
+              <tr data-testid="report-row" data-subject="english" data-status="needs-review">
+                <td>English</td>
+                <td>5 of 9</td>
+                <td>62%</td>
+                <td><span class="status overdue">Needs review</span></td>
+                <td><button type="button" data-toggle-report aria-expanded="false" aria-controls="english-detail" data-testid="toggle-report-detail">Expand</button></td>
+              </tr>
+              <tr data-testid="report-row" data-subject="history" data-status="on-track">
+                <td>History</td>
+                <td>6 of 7</td>
+                <td>84%</td>
+                <td><span class="status pending">On track</span></td>
+                <td><button type="button" data-toggle-report aria-expanded="false" aria-controls="history-detail" data-testid="toggle-report-detail">Expand</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Expanded report details">
+        <h2>Expanded details</h2>
+        <p id="maths-detail" data-testid="report-detail-panel" hidden>Mathematics focus area: revise algebra word problems.</p>
+        <p id="science-detail" data-testid="report-detail-panel" hidden>Science focus area: continue extension activities on ecosystems.</p>
+        <p id="english-detail" data-testid="report-detail-panel" hidden>English focus area: submit essay plan before the next writing task.</p>
+        <p id="history-detail" data-testid="report-detail-panel" hidden>History focus area: add more source evidence to timeline notes.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

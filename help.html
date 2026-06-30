@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help Center</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <a class="brand" href="dashboard.html"><span class="brand-mark">SP</span><span>Student Portal</span></a>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="dashboard.html" data-nav-link data-testid="nav-dashboard">Dashboard</a>
+        <a href="courses.html" data-nav-link data-testid="nav-courses">Courses</a>
+        <a href="assignments.html" data-nav-link data-testid="nav-assignments">Assignments</a>
+        <a href="reports.html" data-nav-link data-testid="nav-reports">Reports</a>
+        <a href="profile.html" data-nav-link data-testid="nav-profile">Profile</a>
+        <a href="help.html" data-nav-link data-testid="nav-help">Help</a>
+        <a href="index.html" data-sign-out data-testid="nav-sign-out">Sign out</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <div class="page-title">
+        <div>
+          <h1>Help center</h1>
+          <p class="muted">Practice tabs, accordions, accessible names, links, and contact-form submission.</p>
+        </div>
+      </div>
+
+      <section class="two-column">
+        <div class="panel">
+          <h2>Support topics</h2>
+          <div class="tab-list" role="tablist" aria-label="Help topics">
+            <button type="button" role="tab" aria-selected="true" aria-controls="tab-login" data-testid="help-tab">Login</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="tab-courses" data-testid="help-tab">Courses</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="tab-reports" data-testid="help-tab">Reports</button>
+          </div>
+
+          <div id="tab-login" role="tabpanel" data-testid="help-panel">
+            <p>Use your registered email address and password. Passwords must be at least 8 characters.</p>
+          </div>
+          <div id="tab-courses" role="tabpanel" data-testid="help-panel" hidden>
+            <p>Use the courses page to filter by subject or level and continue lessons.</p>
+          </div>
+          <div id="tab-reports" role="tabpanel" data-testid="help-panel" hidden>
+            <p>Reports show attendance, score summaries, and subject progress.</p>
+          </div>
+        </div>
+
+        <aside class="panel">
+          <h2>Quick links</h2>
+          <div class="link-list">
+            <a href="courses.html" title="Open courses page" data-testid="quick-courses-link">Open courses</a>
+            <a href="assignments.html" title="Open assignment table" data-testid="quick-assignments-link">Open assignments</a>
+            <a href="reports.html" title="Open reports page" data-testid="quick-reports-link">Open reports</a>
+          </div>
+        </aside>
+      </section>
+
+      <section class="panel accordion" aria-label="Frequently asked questions">
+        <h2>Frequently asked questions</h2>
+        <button type="button" data-accordion-button aria-expanded="false" aria-controls="faq-password" data-testid="faq-question">How do I reset my password?</button>
+        <div id="faq-password" class="accordion-panel" data-testid="faq-answer" hidden>
+          <p>Use the contact form and choose Account support as the topic.</p>
+        </div>
+
+        <button type="button" data-accordion-button aria-expanded="false" aria-controls="faq-upload" data-testid="faq-question">Can I upload a profile photo?</button>
+        <div id="faq-upload" class="accordion-panel" data-testid="faq-answer" hidden>
+          <p>Yes. Open Profile and use the profile photo upload field.</p>
+        </div>
+
+        <button type="button" data-accordion-button aria-expanded="false" aria-controls="faq-export" data-testid="faq-question">Where can I export reports?</button>
+        <div id="faq-export" class="accordion-panel" data-testid="faq-answer" hidden>
+          <p>Open Reports and use the CSV or PDF export buttons.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Contact support</h2>
+        <form data-testid="contact-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="support-topic">Topic</label>
+              <select id="support-topic" name="topic" data-testid="support-topic-select">
+                <option>Account support</option>
+                <option>Course question</option>
+                <option>Report issue</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="support-email">Reply email</label>
+              <input id="support-email" name="email" type="email" placeholder="student@example.com" data-testid="support-email-input">
+            </div>
+            <div class="field full">
+              <label for="support-message">Message</label>
+              <textarea id="support-message" name="message" placeholder="Describe the issue" data-testid="support-message-textarea"></textarea>
+            </div>
+          </div>
+          <button type="submit" data-testid="submit-support-button">Submit request</button>
+          <p id="contact-message" class="message" role="status" data-testid="contact-message" hidden></p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

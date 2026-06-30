@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <a class="brand" href="dashboard.html"><span class="brand-mark">SP</span><span>Student Portal</span></a>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="dashboard.html" data-nav-link data-testid="nav-dashboard">Dashboard</a>
+        <a href="courses.html" data-nav-link data-testid="nav-courses">Courses</a>
+        <a href="assignments.html" data-nav-link data-testid="nav-assignments">Assignments</a>
+        <a href="reports.html" data-nav-link data-testid="nav-reports">Reports</a>
+        <a href="profile.html" data-nav-link data-testid="nav-profile">Profile</a>
+        <a href="help.html" data-nav-link data-testid="nav-help">Help</a>
+        <a href="index.html" data-sign-out data-testid="nav-sign-out">Sign out</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <div class="page-title">
+        <div>
+          <h1>Courses</h1>
+          <p class="muted">Search and filter repeated cards to practice robust locators.</p>
+        </div>
+        <span id="visible-course-count" class="message success" data-testid="visible-course-count"></span>
+      </div>
+
+      <section class="panel" aria-label="Course filters">
+        <div class="toolbar">
+          <div>
+            <label for="course-search">Search courses</label>
+            <input id="course-search" type="search" placeholder="Search by course name" data-testid="course-search-input">
+          </div>
+          <div>
+            <label for="subject-filter">Subject</label>
+            <select id="subject-filter" data-testid="subject-filter">
+              <option value="all">All subjects</option>
+              <option value="maths">Mathematics</option>
+              <option value="science">Science</option>
+              <option value="english">English</option>
+              <option value="history">History</option>
+            </select>
+          </div>
+          <div>
+            <label for="level-filter">Level</label>
+            <select id="level-filter" data-testid="level-filter">
+              <option value="all">All levels</option>
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="course-list" aria-label="Available courses">
+        <article class="card course-card featured-course" data-testid="course-card" data-subject="maths" data-level="intermediate">
+          <h2>Mathematics: Fractions</h2>
+          <p class="muted">Subject: Mathematics</p>
+          <span class="status pending">Intermediate</span>
+          <div class="progress-track" aria-label="Fractions progress"><div class="progress-bar" style="width: 82%"></div></div>
+          <button type="button" data-testid="open-course-button">Open course</button>
+        </article>
+
+        <article class="card course-card" data-testid="course-card" data-subject="science" data-level="beginner">
+          <h2>Science: Ecosystems</h2>
+          <p class="muted">Subject: Science</p>
+          <span class="status complete">Beginner</span>
+          <div class="progress-track" aria-label="Ecosystems progress"><div class="progress-bar" style="width: 64%"></div></div>
+          <button type="button" data-testid="open-course-button">Open course</button>
+        </article>
+
+        <article class="card course-card" data-testid="course-card" data-subject="english" data-level="advanced">
+          <h2>English: Creative Writing</h2>
+          <p class="muted">Subject: English</p>
+          <span class="status overdue">Advanced</span>
+          <div class="progress-track" aria-label="Creative writing progress"><div class="progress-bar" style="width: 48%"></div></div>
+          <button type="button" data-testid="open-course-button">Open course</button>
+        </article>
+
+        <article class="card course-card" data-testid="course-card" data-subject="history" data-level="intermediate">
+          <h2>History: Ancient Civilizations</h2>
+          <p class="muted">Subject: History</p>
+          <span class="status pending">Intermediate</span>
+          <div class="progress-track" aria-label="History progress"><div class="progress-bar" style="width: 71%"></div></div>
+          <button type="button" data-testid="open-course-button">Open course</button>
+        </article>
+
+        <article class="card course-card" data-testid="course-card" data-subject="maths" data-level="advanced">
+          <h2>Mathematics: Algebra</h2>
+          <p class="muted">Subject: Mathematics</p>
+          <span class="status overdue">Advanced</span>
+          <div class="progress-track" aria-label="Algebra progress"><div class="progress-bar" style="width: 35%"></div></div>
+          <button type="button" data-testid="open-course-button">Open course</button>
+        </article>
+
+        <article class="card course-card" data-testid="course-card" data-subject="science" data-level="advanced">
+          <h2>Science: Energy Transfer</h2>
+          <p class="muted">Subject: Science</p>
+          <span class="status pending">Advanced</span>
+          <div class="progress-track" aria-label="Energy transfer progress"><div class="progress-bar" style="width: 55%"></div></div>
+          <button type="button" data-testid="open-course-button">Open course</button>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

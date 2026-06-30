@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <a class="brand" href="dashboard.html" aria-label="Student Portal dashboard">
+        <span class="brand-mark">SP</span>
+        <span>Student Portal</span>
+      </a>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="dashboard.html" data-nav-link data-testid="nav-dashboard">Dashboard</a>
+        <a href="courses.html" data-nav-link data-testid="nav-courses">Courses</a>
+        <a href="assignments.html" data-nav-link data-testid="nav-assignments">Assignments</a>
+        <a href="reports.html" data-nav-link data-testid="nav-reports">Reports</a>
+        <a href="profile.html" data-nav-link data-testid="nav-profile">Profile</a>
+        <a href="help.html" data-nav-link data-testid="nav-help">Help</a>
+        <a href="index.html" data-sign-out data-testid="nav-sign-out">Sign out</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <div class="page-title">
+        <div>
+          <span class="role-pill" data-current-role data-testid="current-role">Standard</span>
+          <h1>Welcome back, <span data-current-user data-testid="current-user">Maya Fernando</span></h1>
+          <p class="muted" data-testid="dashboard-subtitle">Standard user dashboard for locator and POM practice.</p>
+        </div>
+        <a class="button secondary" href="profile.html" data-testid="edit-profile-link">Edit profile</a>
+      </div>
+
+      <section class="grid" aria-label="Learning summary">
+        <article class="card" data-testid="summary-card">
+          <h2>Courses active</h2>
+          <p class="metric" data-testid="active-course-count">4</p>
+          <p class="muted">Two courses have new lessons this week.</p>
+        </article>
+        <article class="card" data-testid="summary-card">
+          <h2>Assignments due</h2>
+          <p class="metric" data-testid="assignment-due-count">3</p>
+          <p class="muted">One assignment is due tomorrow.</p>
+        </article>
+        <article class="card" data-testid="summary-card">
+          <h2>Average progress</h2>
+          <p class="metric" data-testid="average-progress">76%</p>
+          <p class="muted">Progress increased by 8% this month.</p>
+        </article>
+      </section>
+
+      <section class="two-column" aria-label="Dashboard details">
+        <div class="panel">
+          <h2>Continue learning</h2>
+          <div class="course-list">
+            <article class="card course-card" data-testid="continue-course-card">
+              <h3>Mathematics: Fractions</h3>
+              <p class="muted">Next lesson: Mixed numbers</p>
+              <div class="progress-track" aria-label="Mathematics progress">
+                <div class="progress-bar" style="width: 82%"></div>
+              </div>
+              <a class="button" href="courses.html" data-testid="continue-maths">Open course</a>
+            </article>
+            <article class="card course-card" data-testid="continue-course-card">
+              <h3>Science: Ecosystems</h3>
+              <p class="muted">Next lesson: Food chains</p>
+              <div class="progress-track" aria-label="Science progress">
+                <div class="progress-bar" style="width: 64%"></div>
+              </div>
+              <a class="button" href="courses.html" data-testid="continue-science">Open course</a>
+            </article>
+          </div>
+        </div>
+
+        <aside class="panel" aria-labelledby="alerts-title">
+          <h2 id="alerts-title">Alerts</h2>
+          <p class="message warning" data-testid="dashboard-alert">Science quiz closes on Friday.</p>
+          <p class="message success" data-testid="dashboard-alert">English draft feedback is ready.</p>
+          <a href="assignments.html" data-testid="view-alert-assignments">View assignments</a>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

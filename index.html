@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal Login</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-panel" aria-labelledby="login-title">
+      <a class="brand" href="index.html" aria-label="Student Portal Practice home">
+        <span class="brand-mark">SP</span>
+        <span>Student Portal Practice</span>
+      </a>
+
+      <h1 id="login-title">Sign in to your learning portal</h1>
+      <p class="muted">Use this page to practice login page objects, validation checks, and navigation assertions.</p>
+
+      <div class="credentials" aria-label="Practice credentials" data-testid="practice-credentials">
+        <p><strong>Standard user:</strong> <code>student@example.com</code> / <code>password123</code></p>
+        <p><strong>Admin user:</strong> <code>admin@example.com</code> / <code>admin123</code></p>
+      </div>
+
+      <form data-testid="login-form" novalidate>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" name="email" class="login-input" type="email" placeholder="student@example.com" autocomplete="email" data-testid="email-input">
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" class="login-input" type="password" placeholder="Enter password" autocomplete="current-password" data-testid="password-input">
+        </div>
+
+        <button type="submit" class="primary-action" data-testid="login-button">Sign in</button>
+        <p id="login-message" class="message" role="status" data-testid="login-message" hidden></p>
+      </form>
+
+      <div class="footer-links">
+        <a href="register.html" data-testid="create-account-link">Create a student account</a>
+        <a href="help.html" data-testid="login-help-link">Need help?</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

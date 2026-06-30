@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignments</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <a class="brand" href="dashboard.html"><span class="brand-mark">SP</span><span>Student Portal</span></a>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="dashboard.html" data-nav-link data-testid="nav-dashboard">Dashboard</a>
+        <a href="courses.html" data-nav-link data-testid="nav-courses">Courses</a>
+        <a href="assignments.html" data-nav-link data-testid="nav-assignments">Assignments</a>
+        <a href="reports.html" data-nav-link data-testid="nav-reports">Reports</a>
+        <a href="profile.html" data-nav-link data-testid="nav-profile">Profile</a>
+        <a href="help.html" data-nav-link data-testid="nav-help">Help</a>
+        <a href="index.html" data-sign-out data-testid="nav-sign-out">Sign out</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <div class="page-title">
+        <div>
+          <h1>Assignments</h1>
+          <p class="muted">Practice row locators, relative locators, modal dialogs, and repeated action buttons.</p>
+        </div>
+        <a class="button secondary" href="reports.html" data-testid="view-reports-link">View reports</a>
+      </div>
+
+      <section class="panel">
+        <h2>Current assignment list</h2>
+        <div class="table-wrap">
+          <table aria-label="Assignments table" data-testid="assignments-table">
+            <thead>
+              <tr>
+                <th scope="col">Assignment</th>
+                <th scope="col">Subject</th>
+                <th scope="col">Due date</th>
+                <th scope="col">Status</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-subject="Mathematics" data-testid="assignment-row">
+                <td data-assignment-title>Fraction worksheet</td>
+                <td>Mathematics</td>
+                <td data-due-date>2026-07-01</td>
+                <td><span class="status pending" data-status-badge>Pending</span></td>
+                <td>
+                  <div class="table-actions">
+                    <button type="button" data-view-assignment data-testid="view-assignment-button">View</button>
+                    <button type="button" class="secondary" data-mark-complete data-testid="mark-complete-button">Complete</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-subject="Science" data-testid="assignment-row">
+                <td data-assignment-title>Ecosystem quiz</td>
+                <td>Science</td>
+                <td data-due-date>2026-07-03</td>
+                <td><span class="status overdue" data-status-badge>Overdue</span></td>
+                <td>
+                  <div class="table-actions">
+                    <button type="button" data-view-assignment data-testid="view-assignment-button">View</button>
+                    <button type="button" class="secondary" data-mark-complete data-testid="mark-complete-button">Complete</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-subject="English" data-testid="assignment-row">
+                <td data-assignment-title>Creative writing draft</td>
+                <td>English</td>
+                <td data-due-date>2026-07-05</td>
+                <td><span class="status complete" data-status-badge>Complete</span></td>
+                <td>
+                  <div class="table-actions">
+                    <button type="button" data-view-assignment data-testid="view-assignment-button">View</button>
+                    <button type="button" class="secondary" data-mark-complete data-testid="mark-complete-button">Complete</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-subject="History" data-testid="assignment-row">
+                <td data-assignment-title>Civilizations timeline</td>
+                <td>History</td>
+                <td data-due-date>2026-07-08</td>
+                <td><span class="status pending" data-status-badge>Pending</span></td>
+                <td>
+                  <div class="table-actions">
+                    <button type="button" data-view-assignment data-testid="view-assignment-button">View</button>
+                    <button type="button" class="secondary" data-mark-complete data-testid="mark-complete-button">Complete</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="assignment-message" class="message" role="status" data-testid="assignment-message" hidden></p>
+      </section>
+    </main>
+
+    <div id="assignment-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-assignment-title" data-testid="assignment-modal" hidden>
+      <section class="modal">
+        <h2 id="modal-assignment-title">Assignment title</h2>
+        <p>Subject: <strong id="modal-assignment-subject"></strong></p>
+        <p>Due date: <strong id="modal-assignment-due"></strong></p>
+        <p class="muted">Use this dialog to practice modal locators and assertions.</p>
+        <button type="button" data-close-modal data-testid="close-assignment-modal">Close</button>
+      </section>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

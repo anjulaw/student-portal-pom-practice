@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <a class="brand" href="admin-dashboard.html" aria-label="Admin dashboard">
+        <span class="brand-mark">SP</span>
+        <span>Student Portal Admin</span>
+      </a>
+      <nav class="top-nav" aria-label="Admin navigation">
+        <a href="admin-dashboard.html" data-nav-link data-testid="nav-admin-dashboard">Admin dashboard</a>
+        <a href="admin-courses.html" data-nav-link data-testid="nav-admin-courses">Manage courses</a>
+        <a href="manage-users.html" data-nav-link data-testid="nav-manage-users">Manage users</a>
+        <a href="reports.html" data-nav-link data-testid="nav-reports">Reports</a>
+        <a href="help.html" data-nav-link data-testid="nav-help">Help</a>
+        <a href="index.html" data-sign-out data-testid="nav-sign-out">Sign out</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <div class="page-title">
+        <div>
+          <span class="role-pill" data-current-role data-testid="current-role">Admin</span>
+          <h1>Welcome, <span data-current-user data-testid="current-user">Avery Admin</span></h1>
+          <p class="muted" data-testid="admin-dashboard-subtitle">Admin dashboard for course and user management practice.</p>
+        </div>
+      </div>
+
+      <section class="grid" aria-label="Admin summary">
+        <article class="card" data-testid="admin-summary-card">
+          <h2>Total users</h2>
+          <p class="metric" data-testid="total-users">128</p>
+          <p class="muted">112 standard users and 16 staff users.</p>
+        </article>
+        <article class="card" data-testid="admin-summary-card">
+          <h2>Published courses</h2>
+          <p class="metric" data-testid="published-course-count">18</p>
+          <p class="muted">Three draft courses need review.</p>
+        </article>
+        <article class="card" data-testid="admin-summary-card">
+          <h2>Open support tickets</h2>
+          <p class="metric" data-testid="open-ticket-count">7</p>
+          <p class="muted">Two tickets are marked urgent.</p>
+        </article>
+      </section>
+
+      <section class="panel">
+        <h2>Admin actions</h2>
+        <div class="admin-actions">
+          <article class="card" data-testid="admin-action-card">
+            <h3>Add and publish courses</h3>
+            <p class="muted">Create draft courses, verify table updates, and publish courses.</p>
+            <a class="button" href="admin-courses.html" data-testid="open-admin-courses">Manage courses</a>
+          </article>
+          <article class="card" data-testid="admin-action-card">
+            <h3>Manage user access</h3>
+            <p class="muted">Filter users by role/status and suspend or activate accounts.</p>
+            <a class="button" href="manage-users.html" data-testid="open-manage-users">Manage users</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="admin-activity-title">
+        <h2 id="admin-activity-title">Recent admin activity</h2>
+        <div class="table-wrap">
+          <table aria-label="Recent admin activity" data-testid="admin-activity-table">
+            <thead>
+              <tr>
+                <th scope="col">Activity</th>
+                <th scope="col">Owner</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-testid="admin-activity-row">
+                <td>Mathematics: Algebra course reviewed</td>
+                <td>Avery Admin</td>
+                <td><span class="status complete">Complete</span></td>
+              </tr>
+              <tr data-testid="admin-activity-row">
+                <td>Three new standard users registered</td>
+                <td>System</td>
+                <td><span class="status pending">Pending review</span></td>
+              </tr>
+              <tr data-testid="admin-activity-row">
+                <td>English report export requested</td>
+                <td>Reports service</td>
+                <td><span class="status pending">Processing</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

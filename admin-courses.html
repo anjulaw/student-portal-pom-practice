@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Courses</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <a class="brand" href="admin-dashboard.html"><span class="brand-mark">SP</span><span>Student Portal Admin</span></a>
+      <nav class="top-nav" aria-label="Admin navigation">
+        <a href="admin-dashboard.html" data-nav-link data-testid="nav-admin-dashboard">Admin dashboard</a>
+        <a href="admin-courses.html" data-nav-link data-testid="nav-admin-courses">Manage courses</a>
+        <a href="manage-users.html" data-nav-link data-testid="nav-manage-users">Manage users</a>
+        <a href="reports.html" data-nav-link data-testid="nav-reports">Reports</a>
+        <a href="help.html" data-nav-link data-testid="nav-help">Help</a>
+        <a href="index.html" data-sign-out data-testid="nav-sign-out">Sign out</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <div class="page-title">
+        <div>
+          <span class="role-pill" data-current-role data-testid="current-role">Admin</span>
+          <h1>Manage courses</h1>
+          <p class="muted">Admin-only practice page for creating draft courses and publishing them.</p>
+        </div>
+      </div>
+
+      <section class="panel">
+        <h2>Add a course</h2>
+        <form data-testid="admin-course-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="admin-course-title">Course title</label>
+              <input id="admin-course-title" name="title" type="text" placeholder="Science: Motion" data-testid="admin-course-title-input">
+            </div>
+            <div class="field">
+              <label for="admin-course-subject">Subject</label>
+              <select id="admin-course-subject" name="subject" data-testid="admin-course-subject-select">
+                <option value="">Choose subject</option>
+                <option>Mathematics</option>
+                <option>Science</option>
+                <option>English</option>
+                <option>History</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="admin-course-level">Level</label>
+              <select id="admin-course-level" name="level" data-testid="admin-course-level-select">
+                <option value="">Choose level</option>
+                <option>Beginner</option>
+                <option>Intermediate</option>
+                <option>Advanced</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="admin-course-teacher">Teacher</label>
+              <input id="admin-course-teacher" name="teacher" type="text" placeholder="Teacher name" data-testid="admin-course-teacher-input">
+            </div>
+            <div class="field full">
+              <label for="admin-course-description">Description</label>
+              <textarea id="admin-course-description" name="description" placeholder="Short course summary" data-testid="admin-course-description-textarea"></textarea>
+            </div>
+          </div>
+          <button type="submit" data-testid="add-course-button">Add course</button>
+          <p id="admin-course-message" class="message" role="status" data-testid="admin-course-message" hidden></p>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Course catalog</h2>
+        <div class="table-wrap">
+          <table aria-label="Admin course catalog" data-testid="admin-courses-table">
+            <thead>
+              <tr>
+                <th scope="col">Course</th>
+                <th scope="col">Subject</th>
+                <th scope="col">Level</th>
+                <th scope="col">Teacher</th>
+                <th scope="col">Status</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody data-testid="admin-course-table-body">
+              <tr data-testid="admin-course-row">
+                <td data-course-title>Mathematics: Fractions</td>
+                <td>Mathematics</td>
+                <td>Intermediate</td>
+                <td>Nalini Silva</td>
+                <td><span class="status complete">Published</span></td>
+                <td><button type="button" class="secondary" data-publish-course data-testid="publish-course-button">Publish</button></td>
+              </tr>
+              <tr data-testid="admin-course-row">
+                <td data-course-title>Science: Energy Transfer</td>
+                <td>Science</td>
+                <td>Advanced</td>
+                <td>Sam Carter</td>
+                <td><span class="status pending">Draft</span></td>
+                <td><button type="button" class="secondary" data-publish-course data-testid="publish-course-button">Publish</button></td>
+              </tr>
+              <tr data-testid="admin-course-row">
+                <td data-course-title>English: Creative Writing</td>
+                <td>English</td>
+                <td>Advanced</td>
+                <td>Riley Brown</td>
+                <td><span class="status complete">Published</span></td>
+                <td><button type="button" class="secondary" data-publish-course data-testid="publish-course-button">Publish</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Users</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <a class="brand" href="admin-dashboard.html"><span class="brand-mark">SP</span><span>Student Portal Admin</span></a>
+      <nav class="top-nav" aria-label="Admin navigation">
+        <a href="admin-dashboard.html" data-nav-link data-testid="nav-admin-dashboard">Admin dashboard</a>
+        <a href="admin-courses.html" data-nav-link data-testid="nav-admin-courses">Manage courses</a>
+        <a href="manage-users.html" data-nav-link data-testid="nav-manage-users">Manage users</a>
+        <a href="reports.html" data-nav-link data-testid="nav-reports">Reports</a>
+        <a href="help.html" data-nav-link data-testid="nav-help">Help</a>
+        <a href="index.html" data-sign-out data-testid="nav-sign-out">Sign out</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <div class="page-title">
+        <div>
+          <span class="role-pill" data-current-role data-testid="current-role">Admin</span>
+          <h1>Manage users</h1>
+          <p class="muted">Admin-only practice page for filtering users and changing account status.</p>
+        </div>
+        <span id="visible-user-count" class="message success" data-testid="visible-user-count"></span>
+      </div>
+
+      <section class="panel" aria-label="User filters">
+        <h2>User filters</h2>
+        <div class="toolbar">
+          <div>
+            <label for="user-role-filter">Role</label>
+            <select id="user-role-filter" data-testid="user-role-filter">
+              <option value="all">All roles</option>
+              <option value="standard">Standard</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+          <div>
+            <label for="user-status-filter">Status</label>
+            <select id="user-status-filter" data-testid="user-status-filter">
+              <option value="all">All statuses</option>
+              <option value="active">Active</option>
+              <option value="suspended">Suspended</option>
+            </select>
+          </div>
+          <div>
+            <label for="user-search">Search user</label>
+            <input id="user-search" type="search" placeholder="Search by name or email" data-testid="user-search-input">
+          </div>
+        </div>
+        <p id="user-action-message" class="message" role="status" data-testid="user-action-message" hidden></p>
+      </section>
+
+      <section class="panel">
+        <h2>User directory</h2>
+        <div class="table-wrap">
+          <table aria-label="Users table" data-testid="users-table">
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Role</th>
+                <th scope="col">Status</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-testid="user-row" data-role="standard" data-status="active">
+                <td data-user-name>Maya Fernando</td>
+                <td>student@example.com</td>
+                <td>Standard</td>
+                <td><span class="status complete" data-user-status>Active</span></td>
+                <td><button type="button" class="danger" data-toggle-user-status data-testid="toggle-user-status-button">Suspend</button></td>
+              </tr>
+              <tr data-testid="user-row" data-role="admin" data-status="active">
+                <td data-user-name>Avery Admin</td>
+                <td>admin@example.com</td>
+                <td>Admin</td>
+                <td><span class="status complete" data-user-status>Active</span></td>
+                <td><button type="button" class="danger" data-toggle-user-status data-testid="toggle-user-status-button">Suspend</button></td>
+              </tr>
+              <tr data-testid="user-row" data-role="standard" data-status="suspended">
+                <td data-user-name>Noah Lee</td>
+                <td>noah.lee@example.com</td>
+                <td>Standard</td>
+                <td><span class="status overdue" data-user-status>Suspended</span></td>
+                <td><button type="button" class="secondary" data-toggle-user-status data-testid="toggle-user-status-button">Activate</button></td>
+              </tr>
+              <tr data-testid="user-row" data-role="standard" data-status="active">
+                <td data-user-name>Sofia Martin</td>
+                <td>sofia.martin@example.com</td>
+                <td>Standard</td>
+                <td><span class="status complete" data-user-status>Active</span></td>
+                <td><button type="button" class="danger" data-toggle-user-status data-testid="toggle-user-status-button">Suspend</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

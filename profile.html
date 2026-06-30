@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <a class="brand" href="dashboard.html"><span class="brand-mark">SP</span><span>Student Portal</span></a>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="dashboard.html" data-nav-link data-testid="nav-dashboard">Dashboard</a>
+        <a href="courses.html" data-nav-link data-testid="nav-courses">Courses</a>
+        <a href="assignments.html" data-nav-link data-testid="nav-assignments">Assignments</a>
+        <a href="reports.html" data-nav-link data-testid="nav-reports">Reports</a>
+        <a href="profile.html" data-nav-link data-testid="nav-profile">Profile</a>
+        <a href="help.html" data-nav-link data-testid="nav-help">Help</a>
+        <a href="index.html" data-sign-out data-testid="nav-sign-out">Sign out</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <div class="page-title">
+        <div>
+          <h1>Profile settings</h1>
+          <p class="muted">Practice labels, checkboxes, radio buttons, dropdowns, file upload, and success assertions.</p>
+        </div>
+      </div>
+
+      <form class="panel" data-testid="profile-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="display-name">Display name</label>
+            <input id="display-name" name="displayName" type="text" value="Maya Fernando" data-testid="display-name-input">
+          </div>
+
+          <div class="field">
+            <label for="student-email">Email address</label>
+            <input id="student-email" name="studentEmail" type="email" value="maya.fernando@example.com" data-testid="student-email-input">
+          </div>
+
+          <div class="field">
+            <label for="timezone">Time zone</label>
+            <select id="timezone" name="timezone" data-testid="timezone-select">
+              <option value="asia-colombo">Asia/Colombo</option>
+              <option value="australia-sydney">Australia/Sydney</option>
+              <option value="america-new-york">America/New York</option>
+              <option value="europe-london">Europe/London</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="avatar-upload">Profile photo</label>
+            <input id="avatar-upload" name="avatar" type="file" data-testid="avatar-upload">
+          </div>
+
+          <fieldset class="field full">
+            <legend>Notification preference</legend>
+            <div class="choice-row">
+              <label><input type="radio" name="notification" value="email" checked data-testid="email-notification-radio"> Email</label>
+              <label><input type="radio" name="notification" value="sms" data-testid="sms-notification-radio"> SMS</label>
+              <label><input type="radio" name="notification" value="none" data-testid="no-notification-radio"> None</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field full">
+            <legend>Dashboard widgets</legend>
+            <div class="choice-row">
+              <label><input type="checkbox" name="widgets" value="courses" checked data-testid="courses-widget-checkbox"> Courses</label>
+              <label><input type="checkbox" name="widgets" value="assignments" checked data-testid="assignments-widget-checkbox"> Assignments</label>
+              <label><input type="checkbox" name="widgets" value="reports" data-testid="reports-widget-checkbox"> Reports</label>
+            </div>
+          </fieldset>
+
+          <div class="field full">
+            <label for="student-bio">Short bio</label>
+            <textarea id="student-bio" name="bio" placeholder="Write a short learning goal" data-testid="student-bio-textarea">I want to improve my science and writing skills this term.</textarea>
+          </div>
+        </div>
+
+        <div class="table-actions">
+          <button type="submit" data-testid="save-profile-button">Save profile</button>
+          <button type="reset" class="secondary" data-testid="reset-profile-button">Reset</button>
+        </div>
+        <p id="profile-message" class="message" role="status" data-testid="profile-message" hidden></p>
+      </form>
+    </main>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
