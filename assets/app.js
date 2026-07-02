@@ -68,13 +68,24 @@ const hasPracticeSiteReferrer = () => {
 const setupBackButton = () => {
   if (document.querySelector('[data-back-button]')) return;
 
+  const container = document.querySelector('main.page, .auth-panel');
+  if (!container) return;
+
   const button = document.createElement('button');
   button.type = 'button';
-  button.className = 'back-button';
-  button.textContent = 'Back';
+  button.className = 'header-breadcrumb-back-button';
   button.setAttribute('aria-label', 'Go back to previous page');
   button.setAttribute('data-back-button', '');
-  button.setAttribute('data-testid', 'back-button');
+  button.setAttribute('data-testid', 'header-breadcrumb-back-button');
+  button.setAttribute('data-tracking-id', 'HeaderBreadcrumb.Button.back');
+  button.innerHTML = `
+    <svg focusable="false" aria-hidden="true" viewBox="0 0 24 24" aria-label="A chevron pointing left" class="breadcrumb-back-icon">
+      <path fill="currentColor" d="M6.97 10.887a1.135 1.135 0 0 0 0 1.549l6.25 6.563a1.009 1.009 0 0 0 1.475 0 1.135 1.135 0 0 0 0-1.549L9.18 11.66l5.511-5.791a1.135 1.135 0 0 0 0-1.549 1.009 1.009 0 0 0-1.474 0l-6.251 6.564.003.003z"></path>
+    </svg>
+    <span class="breadcrumb-back-content">
+      <p class="breadcrumb-back-label">Back</p>
+    </span>
+  `;
 
   button.addEventListener('click', () => {
     if (window.history.length > 1 && hasPracticeSiteReferrer()) {
@@ -85,8 +96,7 @@ const setupBackButton = () => {
     window.location.href = getBackFallback();
   });
 
-  document.body.classList.add('has-back-button');
-  document.body.prepend(button);
+  container.prepend(button);
 };
 
 const setupRoleSession = () => {
