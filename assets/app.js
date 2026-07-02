@@ -68,7 +68,7 @@ const hasPracticeSiteReferrer = () => {
 const setupBackButton = () => {
   if (document.querySelector('[data-back-button]')) return;
 
-  const container = document.querySelector('main.page, .auth-panel');
+  const container = document.querySelector('main.page');
   if (!container) return;
 
   const button = document.createElement('button');
