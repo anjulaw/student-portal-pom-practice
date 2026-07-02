@@ -31,6 +31,64 @@ const setCurrentNav = () => {
   });
 };
 
+const getBackFallback = () => {
+  const fileName = window.location.pathname.split('/').pop() || 'index.html';
+  const role = localStorage.getItem('portalRole');
+
+  const fallbackMap = {
+    'index.html': 'index.html',
+    'register.html': 'index.html',
+    'dashboard.html': 'index.html',
+    'admin-dashboard.html': 'index.html',
+    'admin-courses.html': 'admin-dashboard.html',
+    'manage-users.html': 'admin-dashboard.html',
+    'courses.html': 'dashboard.html',
+    'assignments.html': 'dashboard.html',
+    'profile.html': 'dashboard.html',
+  };
+
+  if (fileName === 'reports.html' || fileName === 'help.html') {
+    return role === 'admin' ? 'admin-dashboard.html' : 'dashboard.html';
+  }
+
+  return fallbackMap[fileName] || 'index.html';
+};
+
+const hasPracticeSiteReferrer = () => {
+  if (!document.referrer) return false;
+
+  try {
+    const referrerUrl = new URL(document.referrer);
+    return referrerUrl.pathname.includes('/student-portal-pom-practice/');
+  } catch {
+    return false;
+  }
+};
+
+const setupBackButton = () => {
+  if (document.querySelector('[data-back-button]')) return;
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'back-button';
+  button.textContent = 'Back';
+  button.setAttribute('aria-label', 'Go back to previous page');
+  button.setAttribute('data-back-button', '');
+  button.setAttribute('data-testid', 'back-button');
+
+  button.addEventListener('click', () => {
+    if (window.history.length > 1 && hasPracticeSiteReferrer()) {
+      window.history.back();
+      return;
+    }
+
+    window.location.href = getBackFallback();
+  });
+
+  document.body.classList.add('has-back-button');
+  document.body.prepend(button);
+};
+
 const setupRoleSession = () => {
   const userName = localStorage.getItem('portalUserName');
   const userRole = localStorage.getItem('portalRole');
@@ -365,6 +423,7 @@ const setupHelp = () => {
 
 document.addEventListener('DOMContentLoaded', () => {
   setCurrentNav();
+  setupBackButton();
   setupRoleSession();
   setupLogin();
   setupRegistration();
