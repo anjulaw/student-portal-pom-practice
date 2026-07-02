@@ -52,6 +52,7 @@
                 <td>
                   <div class="table-actions">
                     <button type="button" data-view-assignment data-testid="view-assignment-button">View</button>
+                    <button type="button" class="secondary" data-download-assignment="fraction-worksheet" data-testid="download-assignment-button">Download brief</button>
                     <button type="button" class="secondary" data-mark-complete data-testid="mark-complete-button">Complete</button>
                   </div>
                 </td>
@@ -64,6 +65,7 @@
                 <td>
                   <div class="table-actions">
                     <button type="button" data-view-assignment data-testid="view-assignment-button">View</button>
+                    <button type="button" class="secondary" data-download-assignment="ecosystem-quiz" data-testid="download-assignment-button">Download brief</button>
                     <button type="button" class="secondary" data-mark-complete data-testid="mark-complete-button">Complete</button>
                   </div>
                 </td>
@@ -76,6 +78,7 @@
                 <td>
                   <div class="table-actions">
                     <button type="button" data-view-assignment data-testid="view-assignment-button">View</button>
+                    <button type="button" class="secondary" data-download-assignment="creative-writing-draft" data-testid="download-assignment-button">Download brief</button>
                     <button type="button" class="secondary" data-mark-complete data-testid="mark-complete-button">Complete</button>
                   </div>
                 </td>
@@ -88,6 +91,7 @@
                 <td>
                   <div class="table-actions">
                     <button type="button" data-view-assignment data-testid="view-assignment-button">View</button>
+                    <button type="button" class="secondary" data-download-assignment="civilizations-timeline" data-testid="download-assignment-button">Download brief</button>
                     <button type="button" class="secondary" data-mark-complete data-testid="mark-complete-button">Complete</button>
                   </div>
                 </td>
@@ -96,6 +100,35 @@
           </table>
         </div>
         <p id="assignment-message" class="message" role="status" data-testid="assignment-message" hidden></p>
+      </section>
+
+      <section class="panel" aria-labelledby="upload-assignment-title">
+        <h2 id="upload-assignment-title">Submit assignment file</h2>
+        <p class="muted">Practice Playwright file upload, selected filename assertions, and upload confirmation messages.</p>
+
+        <form data-testid="assignment-upload-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="upload-assignment">Assignment</label>
+              <select id="upload-assignment" name="assignment" data-testid="upload-assignment-select">
+                <option value="">Choose assignment</option>
+                <option value="Fraction worksheet">Fraction worksheet</option>
+                <option value="Ecosystem quiz">Ecosystem quiz</option>
+                <option value="Creative writing draft">Creative writing draft</option>
+                <option value="Civilizations timeline">Civilizations timeline</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="assignment-file">Upload file</label>
+              <input id="assignment-file" name="assignmentFile" type="file" accept=".pdf,.doc,.docx,.txt,.png,.jpg" data-testid="assignment-file-input">
+            </div>
+          </div>
+
+          <p id="selected-file-name" class="message warning" role="status" data-testid="selected-file-name" hidden></p>
+          <button type="submit" data-testid="submit-assignment-file-button">Submit file</button>
+          <p id="upload-message" class="message" role="status" data-testid="upload-message" hidden></p>
+        </form>
       </section>
     </main>
 

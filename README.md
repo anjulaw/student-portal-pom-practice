@@ -25,7 +25,7 @@ await page.goto('file:///absolute/path/to/student-portal-pom-practice/index.html
 - `admin-courses.html`: admin course form, course table, draft state, and publish action.
 - `manage-users.html`: admin user directory with role/status/search filters and activate/suspend actions.
 - `courses.html`: searchable and filterable course cards.
-- `assignments.html`: assignment table, repeated row actions, status changes, and modal dialog.
+- `assignments.html`: assignment table, repeated row actions, status changes, modal dialog, file upload, and file download.
 - `reports.html`: reporting summary cards, filters, table rows, export buttons, and expandable details.
 - `profile.html`: profile form with text fields, select, file upload, radio buttons, checkboxes, textarea, reset, and save.
 - `help.html`: tabs, accordion questions, quick links, and contact support form.
@@ -59,6 +59,8 @@ await page.goto('file:///absolute/path/to/student-portal-pom-practice/index.html
 - Locate a specific course card by heading text and click its button.
 - Find an assignment table row by assignment name and mark it complete.
 - Open and close the assignment modal.
+- Download an assignment brief and assert the downloaded filename.
+- Upload an assignment file and assert the selected filename and submission message.
 - Filter reports by subject and status, then assert the visible row count message.
 - Expand a report detail panel and assert its text.
 - Save profile settings and assert the confirmation message.
@@ -74,6 +76,7 @@ await page.goto('file:///absolute/path/to/student-portal-pom-practice/index.html
 - CSS IDs and classes
 - Repeated elements for `nth()` and `filter()`
 - Table row and descendant locators
+- File upload and download events
 - Modal, tab, accordion, and dynamic message assertions
 
 No completed Playwright tests or POM solution files are included, so students can design their own framework structure.

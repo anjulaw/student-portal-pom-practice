@@ -317,6 +317,9 @@ const setupAssignments = () => {
   const subject = document.getElementById('modal-assignment-subject');
   const due = document.getElementById('modal-assignment-due');
   const closeButtons = document.querySelectorAll('[data-close-modal]');
+  const uploadForm = document.querySelector('[data-testid="assignment-upload-form"]');
+  const uploadAssignment = document.getElementById('upload-assignment');
+  const assignmentFile = document.getElementById('assignment-file');
 
   document.querySelectorAll('[data-view-assignment]').forEach(button => {
     button.addEventListener('click', () => {
@@ -336,6 +339,61 @@ const setupAssignments = () => {
       badge.className = 'status complete';
       showMessage('assignment-message', `${row.querySelector('[data-assignment-title]').textContent} marked complete.`, 'success');
     });
+  });
+
+  document.querySelectorAll('[data-download-assignment]').forEach(button => {
+    button.addEventListener('click', () => {
+      const row = button.closest('tr');
+      const assignmentTitle = row.querySelector('[data-assignment-title]').textContent;
+      const subjectName = row.dataset.subject;
+      const fileSlug = button.dataset.downloadAssignment;
+      const briefText = [
+        `${assignmentTitle} brief`,
+        `Subject: ${subjectName}`,
+        `Due date: ${row.querySelector('[data-due-date]').textContent}`,
+        '',
+        'Use this downloaded file to practice Playwright download assertions.',
+      ].join('\n');
+      const blob = new Blob([briefText], { type: 'text/plain' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `${fileSlug}-brief.txt`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(link.href);
+      showMessage('assignment-message', `${assignmentTitle} brief downloaded.`, 'success');
+    });
+  });
+
+  assignmentFile?.addEventListener('change', () => {
+    const selectedFile = assignmentFile.files[0];
+    if (!selectedFile) {
+      showMessage('selected-file-name', 'No file selected.', 'warning');
+      return;
+    }
+
+    showMessage('selected-file-name', `Selected file: ${selectedFile.name}`, 'warning');
+  });
+
+  uploadForm?.addEventListener('submit', event => {
+    event.preventDefault();
+    const selectedAssignment = uploadAssignment.value;
+    const selectedFile = assignmentFile.files[0];
+
+    if (!selectedAssignment) {
+      showMessage('upload-message', 'Choose an assignment before uploading a file.', 'error');
+      return;
+    }
+
+    if (!selectedFile) {
+      showMessage('upload-message', 'Choose a file before submitting.', 'error');
+      return;
+    }
+
+    showMessage('upload-message', `${selectedFile.name} submitted for ${selectedAssignment}.`, 'success');
+    uploadForm.reset();
+    showMessage('selected-file-name', 'No file selected.', 'warning');
   });
 
   closeButtons.forEach(button => {
