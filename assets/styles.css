@@ -389,6 +389,15 @@ tr[data-hidden="true"] {
   background: var(--blue-800);
 }
 
+.lesson-preview-panel iframe {
+  display: block;
+  width: 100%;
+  min-height: 320px;
+  border: 1px solid var(--slate-200);
+  border-radius: 8px;
+  background: var(--white);
+}
+
 table {
   width: 100%;
   border-collapse: collapse;

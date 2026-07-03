@@ -20,7 +20,7 @@ await page.goto('file:///absolute/path/to/student-portal-pom-practice/index.html
 
 - `index.html`: login page with validation and dashboard navigation.
 - `register.html`: registration form with required fields, radio buttons, checkboxes, dropdowns, and success messages.
-- `dashboard.html`: standard user dashboard with learning summary cards, alerts, links, and dashboard navigation.
+- `dashboard.html`: standard user dashboard with learning summary cards, alerts, links, iframe lesson preview, and dashboard navigation.
 - `admin-dashboard.html`: admin dashboard with admin summary cards and links to management pages.
 - `admin-courses.html`: admin course form, course table, draft state, and publish action.
 - `manage-users.html`: admin user directory with role/status/search filters and activate/suspend actions.
@@ -51,6 +51,7 @@ await page.goto('file:///absolute/path/to/student-portal-pom-practice/index.html
 - Login as an admin user with `admin@example.com` / `admin123`, then assert admin dashboard navigation.
 - Register a student and assert the success message.
 - Navigate between all pages using the top navigation links.
+- Interact with the lesson preview iframe and assert that notes can be saved inside the frame.
 - Add a draft course as an admin and assert it appears at the top of the course table.
 - Publish a draft course as an admin and assert the status changes to Published.
 - Filter users by role/status/search text and assert the visible user count.
@@ -77,6 +78,7 @@ await page.goto('file:///absolute/path/to/student-portal-pom-practice/index.html
 - Repeated elements for `nth()` and `filter()`
 - Table row and descendant locators
 - File upload and download events
+- Iframe locators with nested controls
 - Modal, tab, accordion, and dynamic message assertions
 
 No completed Playwright tests or POM solution files are included, so students can design their own framework structure.
