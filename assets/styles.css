@@ -376,6 +376,14 @@ tr[data-hidden="true"] {
   display: none;
 }
 
+.dashboard-summary {
+  margin-bottom: 32px;
+}
+
+.dashboard-details {
+  margin-bottom: 28px;
+}
+
 .progress-track {
   overflow: hidden;
   height: 10px;
