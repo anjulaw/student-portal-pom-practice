@@ -16,6 +16,11 @@ You can also use Playwright with a file URL, for example:
 await page.goto('file:///absolute/path/to/student-portal-pom-practice/index.html');
 ```
 
+## Practice Credentials
+
+- Standard user: `student@example.com` / `password123`
+- Admin user: `admin@example.com` / `admin123`
+
 ## Pages
 
 - `index.html`: login page with validation and dashboard navigation.

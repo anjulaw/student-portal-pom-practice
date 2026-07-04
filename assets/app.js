@@ -140,7 +140,7 @@ const setupLogin = () => {
 
     const user = users[email.toLowerCase()];
     if (!user || user.password !== password) {
-      showMessage('login-message', 'Use student@example.com / password123 or admin@example.com / admin123.', 'error');
+      showMessage('login-message', 'Enter a valid email and password.', 'error');
       return;
     }
 
