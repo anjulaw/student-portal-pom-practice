@@ -58,8 +58,10 @@
         </div>
       </section>
 
-      <section class="course-list" aria-label="Available courses">
-        <article class="card course-card featured-course" data-testid="course-card" data-subject="maths" data-level="intermediate">
+      <p id="course-drag-message" class="message success" role="status" data-testid="course-drag-message" hidden></p>
+
+      <section class="course-list" aria-label="Available courses" data-testid="course-list">
+        <article class="card course-card featured-course" draggable="true" data-draggable-course data-testid="course-card" data-subject="maths" data-level="intermediate">
           <h2>Mathematics: Fractions</h2>
           <p class="muted">Subject: Mathematics</p>
           <span class="status pending">Intermediate</span>
@@ -67,7 +69,7 @@
           <button type="button" data-testid="open-course-button">Open course</button>
         </article>
 
-        <article class="card course-card" data-testid="course-card" data-subject="science" data-level="beginner">
+        <article class="card course-card" draggable="true" data-draggable-course data-testid="course-card" data-subject="science" data-level="beginner">
           <h2>Science: Ecosystems</h2>
           <p class="muted">Subject: Science</p>
           <span class="status complete">Beginner</span>
@@ -75,7 +77,7 @@
           <button type="button" data-testid="open-course-button">Open course</button>
         </article>
 
-        <article class="card course-card" data-testid="course-card" data-subject="english" data-level="advanced">
+        <article class="card course-card" draggable="true" data-draggable-course data-testid="course-card" data-subject="english" data-level="advanced">
           <h2>English: Creative Writing</h2>
           <p class="muted">Subject: English</p>
           <span class="status overdue">Advanced</span>
@@ -83,7 +85,7 @@
           <button type="button" data-testid="open-course-button">Open course</button>
         </article>
 
-        <article class="card course-card" data-testid="course-card" data-subject="history" data-level="intermediate">
+        <article class="card course-card" draggable="true" data-draggable-course data-testid="course-card" data-subject="history" data-level="intermediate">
           <h2>History: Ancient Civilizations</h2>
           <p class="muted">Subject: History</p>
           <span class="status pending">Intermediate</span>
@@ -91,7 +93,7 @@
           <button type="button" data-testid="open-course-button">Open course</button>
         </article>
 
-        <article class="card course-card" data-testid="course-card" data-subject="maths" data-level="advanced">
+        <article class="card course-card" draggable="true" data-draggable-course data-testid="course-card" data-subject="maths" data-level="advanced">
           <h2>Mathematics: Algebra</h2>
           <p class="muted">Subject: Mathematics</p>
           <span class="status overdue">Advanced</span>
@@ -99,7 +101,7 @@
           <button type="button" data-testid="open-course-button">Open course</button>
         </article>
 
-        <article class="card course-card" data-testid="course-card" data-subject="science" data-level="advanced">
+        <article class="card course-card" draggable="true" data-draggable-course data-testid="course-card" data-subject="science" data-level="advanced">
           <h2>Science: Energy Transfer</h2>
           <p class="muted">Subject: Science</p>
           <span class="status pending">Advanced</span>

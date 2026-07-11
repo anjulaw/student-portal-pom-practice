@@ -2,6 +2,8 @@
 
 This is a static website for students who are learning to build Playwright Page Object Model frameworks. It uses plain HTML, CSS, and JavaScript, so it can be opened directly in a browser without installing dependencies.
 
+The site also includes mockable practice API calls for common UI workflows. See [API.md](API.md) for endpoint contracts, example payloads, and Playwright interception examples.
+
 ## How to Run
 
 Open `index.html` in a browser:

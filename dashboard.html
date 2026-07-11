@@ -31,7 +31,10 @@
           <h1>Welcome back, <span data-current-user data-testid="current-user">Maya Fernando</span></h1>
           <p class="muted" data-testid="dashboard-subtitle">Standard user dashboard for locator and POM practice.</p>
         </div>
-        <a class="button secondary" href="profile.html" data-testid="edit-profile-link">Edit profile</a>
+        <div class="profile-action">
+          <a class="button secondary" href="profile.html" data-hover-profile data-testid="edit-profile-link">Edit profile</a>
+          <p id="profile-hover-message" class="hover-message" role="status" data-testid="profile-hover-message" hidden>Open your profile settings</p>
+        </div>
       </div>
 
       <section class="grid dashboard-summary" aria-label="Learning summary">
@@ -39,16 +42,19 @@
           <h2>Courses active</h2>
           <p class="metric" data-testid="active-course-count">4</p>
           <p class="muted">Two courses have new lessons this week.</p>
+          <p class="hover-message" role="status" data-card-hover-message data-testid="summary-card-hover-message" hidden>View active course summary</p>
         </article>
         <article class="card" data-testid="summary-card">
           <h2>Assignments due</h2>
           <p class="metric" data-testid="assignment-due-count">3</p>
           <p class="muted">One assignment is due tomorrow.</p>
+          <p class="hover-message" role="status" data-card-hover-message data-testid="summary-card-hover-message" hidden>View assignment due summary</p>
         </article>
         <article class="card" data-testid="summary-card">
           <h2>Average progress</h2>
           <p class="metric" data-testid="average-progress">76%</p>
           <p class="muted">Progress increased by 8% this month.</p>
+          <p class="hover-message" role="status" data-card-hover-message data-testid="summary-card-hover-message" hidden>View progress summary</p>
         </article>
       </section>
 
@@ -79,7 +85,7 @@
           <h2 id="alerts-title">Alerts</h2>
           <p class="message warning" data-testid="dashboard-alert">Science quiz closes on Friday.</p>
           <p class="message success" data-testid="dashboard-alert">English draft feedback is ready.</p>
-          <a href="assignments.html" data-testid="view-alert-assignments">View assignments</a>
+          <a class="dashboard-alert-link" href="assignments.html" data-testid="view-alert-assignments">View assignments</a>
         </aside>
       </section>
 

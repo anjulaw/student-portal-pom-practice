@@ -224,6 +224,23 @@ label {
   margin-bottom: 24px;
 }
 
+.profile-action {
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+}
+
+.hover-message {
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid #b9d5f3;
+  border-radius: 6px;
+  background: var(--blue-100);
+  color: var(--blue-900);
+  font-size: 14px;
+  font-weight: 700;
+}
+
 .muted {
   color: var(--slate-500);
 }
@@ -371,6 +388,20 @@ label input[type="radio"] {
   gap: 12px;
 }
 
+.course-card[draggable="true"] {
+  cursor: grab;
+}
+
+.course-card.dragging {
+  opacity: 0.55;
+  cursor: grabbing;
+}
+
+.course-card.drag-over {
+  outline: 3px solid #cfe4ff;
+  outline-offset: 3px;
+}
+
 .course-card[data-hidden="true"],
 tr[data-hidden="true"] {
   display: none;
@@ -382,6 +413,11 @@ tr[data-hidden="true"] {
 
 .dashboard-details {
   margin-bottom: 28px;
+}
+
+.dashboard-alert-link {
+  display: inline-block;
+  margin-top: 14px;
 }
 
 .progress-track {
