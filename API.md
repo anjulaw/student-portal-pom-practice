@@ -1,12 +1,31 @@
 # Student Portal Practice API
 
-This project is still a mostly static HTML/CSS/JavaScript site. On Netlify, the API calls are served by a Netlify Function at `/api/...` and persisted with Netlify Blobs. When opened directly from the filesystem or without a backend, `assets/app.js` keeps using a localStorage-backed mock API fallback.
+This project exposes practice API endpoints for Playwright Page Object Model exercises.
 
-The browser tries each real `fetch('/api/...')` call first. If no backend or Playwright route handles the request, the local mock API handles it and persists state in `localStorage` under `studentPortalApiData`.
+On Netlify, requests to `/api/...` are routed by `netlify.toml` to the `api` Netlify Function and persisted with Netlify Blobs. The current deployed base URL is:
 
-When a Playwright route fulfills a request, that mocked response is used for the current UI update. For multi-step tests, either let the local mock fallback handle the calls or mock the follow-up calls as well, such as login after user creation or course listing after course creation.
+```text
+https://practice-lms-test-automation.netlify.app
+```
 
-Error responses should use this shape when mocked in tests:
+Example remote endpoint:
+
+```text
+https://practice-lms-test-automation.netlify.app/api/courses
+```
+
+The direct function URL also works, but tests should prefer the cleaner `/api/...` route:
+
+```text
+https://practice-lms-test-automation.netlify.app/.netlify/functions/api/courses
+```
+
+When the site is opened directly from the filesystem or no backend handles the request, `assets/app.js` falls back to the browser localStorage mock API under `studentPortalApiData`.
+
+## Common Behavior
+
+- All successful API responses are JSON.
+- Error responses use this shape:
 
 ```json
 {
@@ -14,60 +33,30 @@ Error responses should use this shape when mocked in tests:
 }
 ```
 
-Course admin operations require the login session headers that the app adds automatically after admin login:
+- CORS is enabled for remote test clients:
+  - `Access-Control-Allow-Origin: *`
+  - `Access-Control-Allow-Headers: Content-Type, Authorization, X-Portal-Role`
+  - `Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS`
+- `OPTIONS` preflight requests return `204`.
+- Unknown endpoints return `404`.
+- Remote Netlify data is shared and persistent because it is stored in Netlify Blobs.
+- Local fallback data is browser-specific and can be reset with:
 
-```http
-Authorization: Bearer user-admin
-X-Portal-Role: admin
+```js
+localStorage.removeItem('studentPortalApiData');
+location.reload();
 ```
 
-Auth error examples:
-
-```json
-{
-  "message": "Unauthorized."
-}
-```
-
-```json
-{
-  "message": "Forbidden."
-}
-```
-
-## Playwright Interception Pattern
-
-```ts
-await page.route('**/api/users', async route => {
-  const request = route.request();
-  expect(request.method()).toBe('POST');
-  expect(await request.postDataJSON()).toMatchObject({
-    email: 'new.student@example.com',
-  });
-
-  await route.fulfill({
-    status: 200,
-    contentType: 'application/json',
-    body: JSON.stringify({
-      user: {
-        id: 'user-new',
-        firstName: 'New',
-        lastName: 'Student',
-        name: 'New Student',
-        email: 'new.student@example.com',
-        role: 'standard',
-        status: 'active',
-      },
-    }),
-  });
-});
-```
-
-## Auth
+## Authentication
 
 ### `POST /api/auth/login`
 
-Logs a user in.
+Logs in a standard or admin user.
+
+Practice credentials:
+
+- Standard user: `student@example.com` / `password123`
+- Admin user: `admin@example.com` / `admin123`
 
 Request:
 
@@ -84,22 +73,51 @@ Success response:
 {
   "user": {
     "id": "user-student",
+    "firstName": "Maya",
+    "lastName": "Fernando",
     "name": "Maya Fernando",
     "email": "student@example.com",
     "role": "standard",
-    "status": "active"
+    "status": "active",
+    "gradeLevel": "grade-8",
+    "learningStyle": "visual",
+    "newsletter": true
   },
   "dashboard": "dashboard.html"
 }
 ```
 
+Invalid credentials or suspended users return `401`.
+
 Used by: `index.html`, `data-testid="login-form"`.
+
+## Admin Headers
+
+Course admin operations require both headers:
+
+```http
+Authorization: Bearer user-admin
+X-Portal-Role: admin
+```
+
+Missing `Authorization` returns `401`. A non-admin token or role returns `403`.
+
+Example:
+
+```ts
+const response = await fetch('/api/courses?includeDrafts=true', {
+  headers: {
+    Authorization: 'Bearer user-admin',
+    'X-Portal-Role': 'admin',
+  },
+});
+```
 
 ## Users
 
 ### `POST /api/users`
 
-Creates a standard student user. Locally created users can log in afterward.
+Creates a standard student user. Created users are persisted remotely on Netlify and can log in afterward.
 
 Request:
 
@@ -121,19 +139,32 @@ Success response:
 {
   "user": {
     "id": "user-123",
+    "firstName": "Asha",
+    "lastName": "Perera",
     "name": "Asha Perera",
     "email": "asha.perera@example.com",
     "role": "standard",
-    "status": "active"
+    "status": "active",
+    "gradeLevel": "grade-8",
+    "learningStyle": "visual",
+    "newsletter": true
   }
 }
 ```
+
+Duplicate email returns `409`.
 
 Used by: `register.html`, `data-testid="registration-form"`.
 
 ### `GET /api/users?role=&status=&search=`
 
 Returns users for the Manage Users table. Use `all` or omit a query value to avoid filtering.
+
+Supported filters:
+
+- `role`: `all`, `standard`, `admin`
+- `status`: `all`, `active`, `suspended`
+- `search`: case-insensitive match against name or email
 
 Success response:
 
@@ -142,10 +173,15 @@ Success response:
   "users": [
     {
       "id": "user-student",
+      "firstName": "Maya",
+      "lastName": "Fernando",
       "name": "Maya Fernando",
       "email": "student@example.com",
       "role": "standard",
-      "status": "active"
+      "status": "active",
+      "gradeLevel": "grade-8",
+      "learningStyle": "visual",
+      "newsletter": true
     }
   ]
 }
@@ -177,6 +213,8 @@ Success response:
 }
 ```
 
+Unknown users return `404`.
+
 Used by: `data-testid="toggle-user-status-button"`.
 
 ### `DELETE /api/users/{id}`
@@ -192,6 +230,8 @@ Success response:
 }
 ```
 
+Unknown users return `404`.
+
 Used by: `data-testid="delete-user-button"`.
 
 ## Courses
@@ -200,7 +240,14 @@ Used by: `data-testid="delete-user-button"`.
 
 Returns published courses by default. Add `includeDrafts=true` for the admin catalog.
 
-Auth: public unless `includeDrafts=true`, which requires admin auth.
+Auth: public unless `includeDrafts=true`, which requires admin headers.
+
+Supported filters:
+
+- `subject`: `all`, `maths`, `science`, `english`, `history`
+- `level`: `all`, `beginner`, `intermediate`, `advanced`
+- `search`: case-insensitive match against course title
+- `includeDrafts`: `true` to include draft courses
 
 Success response:
 
@@ -215,8 +262,10 @@ Success response:
       "level": "Intermediate",
       "levelKey": "intermediate",
       "teacher": "Nalini Silva",
+      "description": "Mixed numbers and fraction operations.",
       "status": "published",
-      "progress": 82
+      "progress": 82,
+      "featured": true
     }
   ]
 }
@@ -226,9 +275,9 @@ Used by: `courses.html`, `admin-courses.html`.
 
 ### `POST /api/courses`
 
-Creates a draft course. It appears in the public Courses page after it is published.
+Creates a course, normally as a draft. It appears on the public Courses page after publishing.
 
-Auth: requires admin auth.
+Auth: requires admin headers.
 
 Request:
 
@@ -251,9 +300,14 @@ Success response:
     "id": "course-123",
     "title": "Science: Motion",
     "subject": "Science",
+    "subjectKey": "science",
     "level": "Beginner",
+    "levelKey": "beginner",
     "teacher": "Teacher name",
-    "status": "draft"
+    "description": "Short course summary",
+    "status": "draft",
+    "progress": 0,
+    "featured": false
   }
 }
 ```
@@ -264,7 +318,7 @@ Used by: `data-testid="admin-course-form"`.
 
 Replaces course details.
 
-Auth: requires admin auth.
+Auth: requires admin headers.
 
 Request:
 
@@ -285,16 +339,24 @@ Success response:
   "course": {
     "id": "course-123",
     "title": "Science: Motion",
+    "subject": "Science",
+    "subjectKey": "science",
+    "level": "Intermediate",
+    "levelKey": "intermediate",
+    "teacher": "Teacher name",
+    "description": "Updated summary",
     "status": "draft"
   }
 }
 ```
 
+Unknown courses return `404`.
+
 ### `PATCH /api/courses/{id}/publish`
 
 Publishes a draft course.
 
-Auth: requires admin auth.
+Auth: requires admin headers.
 
 Success response:
 
@@ -313,7 +375,7 @@ Used by: `data-testid="publish-course-button"`.
 
 Moves a published course back to draft.
 
-Auth: requires admin auth.
+Auth: requires admin headers.
 
 Success response:
 
@@ -332,7 +394,7 @@ Used by: `data-testid="publish-course-button"` when the button text is `Unpublis
 
 Deletes a course.
 
-Auth: requires admin auth.
+Auth: requires admin headers.
 
 Success response:
 
@@ -345,36 +407,28 @@ Success response:
 
 Used by: `data-testid="delete-course-button"`.
 
-Course auth header assertion example:
-
-```ts
-await page.route('**/api/courses', async route => {
-  const request = route.request();
-  expect(request.headers().authorization).toBe('Bearer user-admin');
-  expect(request.headers()['x-portal-role']).toBe('admin');
-
-  await route.fulfill({
-    status: 200,
-    contentType: 'application/json',
-    body: JSON.stringify({
-      course: {
-        id: 'course-new',
-        title: 'Science: Motion',
-        subject: 'Science',
-        level: 'Beginner',
-        teacher: 'Teacher name',
-        status: 'draft'
-      }
-    })
-  });
-});
-```
-
 ## Assignments
 
 ### `GET /api/assignments`
 
 Returns assignment rows and upload dropdown options.
+
+Success response:
+
+```json
+{
+  "assignments": [
+    {
+      "id": "assignment-fraction",
+      "title": "Fraction worksheet",
+      "subject": "Mathematics",
+      "dueDate": "2026-07-01",
+      "status": "pending",
+      "briefSlug": "fraction-worksheet"
+    }
+  ]
+}
+```
 
 ### `PATCH /api/assignments/{id}/complete`
 
@@ -387,10 +441,15 @@ Success response:
   "assignment": {
     "id": "assignment-fraction",
     "title": "Fraction worksheet",
-    "status": "complete"
+    "subject": "Mathematics",
+    "dueDate": "2026-07-01",
+    "status": "complete",
+    "briefSlug": "fraction-worksheet"
   }
 }
 ```
+
+Unknown assignments return `404`.
 
 ### `POST /api/assignments/{id}/submissions`
 
@@ -404,9 +463,16 @@ Success response:
 
 ```json
 {
-  "submitted": true
+  "submitted": true,
+  "assignment": {
+    "id": "assignment-fraction",
+    "title": "Fraction worksheet",
+    "status": "pending"
+  }
 }
 ```
+
+Unknown assignments return `404`.
 
 ### `GET /api/assignments/{id}/brief`
 
@@ -417,15 +483,42 @@ Success response:
 ```json
 {
   "fileName": "fraction-worksheet-brief.txt",
-  "content": "Fraction worksheet brief..."
+  "content": "Fraction worksheet brief\nSubject: Mathematics\nDue date: 2026-07-01\n\nUse this downloaded file to practice Playwright download assertions."
 }
 ```
+
+Unknown assignments return `404`.
 
 ## Reports
 
 ### `GET /api/reports?subject=&status=&from=`
 
 Returns report rows.
+
+Supported filters:
+
+- `subject`: `all`, `maths`, `science`, `english`, `history`
+- `status`: `all`, `on-track`, `excellent`, `needs-review`
+- `from`: accepted by the UI request but not currently used for filtering
+
+Success response:
+
+```json
+{
+  "reports": [
+    {
+      "id": "report-maths",
+      "subject": "Mathematics",
+      "subjectKey": "maths",
+      "lessons": "8 of 10",
+      "score": "78%",
+      "status": "on-track",
+      "statusLabel": "On track",
+      "detail": "Mathematics focus area: revise algebra word problems."
+    }
+  ]
+}
+```
 
 ### `GET /api/reports/export?format=csv|pdf`
 
@@ -447,6 +540,21 @@ Success response:
 
 Loads profile form data.
 
+Success response:
+
+```json
+{
+  "profile": {
+    "displayName": "Maya Fernando",
+    "studentEmail": "maya.fernando@example.com",
+    "timezone": "asia-colombo",
+    "notification": "email",
+    "widgets": ["courses", "assignments"],
+    "bio": "I want to improve my science and writing skills this term."
+  }
+}
+```
+
 ### `PUT /api/profile/me`
 
 Saves profile form data.
@@ -461,6 +569,21 @@ Request:
   "notification": "email",
   "widgets": ["courses", "assignments"],
   "bio": "I want to improve my science and writing skills this term."
+}
+```
+
+Success response:
+
+```json
+{
+  "profile": {
+    "displayName": "Maya Fernando",
+    "studentEmail": "maya.fernando@example.com",
+    "timezone": "asia-colombo",
+    "notification": "email",
+    "widgets": ["courses", "assignments"],
+    "bio": "I want to improve my science and writing skills this term."
+  }
 }
 ```
 
@@ -480,21 +603,107 @@ Request:
 }
 ```
 
+Success response:
+
+```json
+{
+  "ticket": {
+    "id": "ticket-123",
+    "topic": "Account support",
+    "email": "student@example.com",
+    "message": "I need help resetting my password.",
+    "status": "open"
+  }
+}
+```
+
 ## Dashboards
 
 ### `GET /api/dashboard/summary`
 
 Loads standard dashboard summary metrics.
 
+Success response:
+
+```json
+{
+  "summary": {
+    "activeCourseCount": 4,
+    "assignmentDueCount": 3,
+    "averageProgress": "76%",
+    "alerts": [
+      "Science quiz closes on Friday.",
+      "English draft feedback is ready."
+    ]
+  }
+}
+```
+
 ### `GET /api/admin/summary`
 
-Loads admin dashboard summary metrics.
+Loads admin dashboard summary metrics. The published course count and total user count are calculated from persisted data.
 
-## Resetting Local Mock Data
+Success response:
 
-To reset locally persisted API data during manual testing:
+```json
+{
+  "summary": {
+    "totalUsers": 4,
+    "publishedCourseCount": 6,
+    "openTicketCount": 7
+  }
+}
+```
 
-```js
-localStorage.removeItem('studentPortalApiData');
-location.reload();
+## Playwright Examples
+
+Intercept a request:
+
+```ts
+await page.route('**/api/users', async route => {
+  const request = route.request();
+  expect(request.method()).toBe('POST');
+  expect(await request.postDataJSON()).toMatchObject({
+    email: 'new.student@example.com',
+  });
+
+  await route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({
+      user: {
+        id: 'user-new',
+        firstName: 'New',
+        lastName: 'Student',
+        name: 'New Student',
+        email: 'new.student@example.com',
+        role: 'standard',
+        status: 'active',
+        gradeLevel: 'grade-8',
+        learningStyle: 'visual',
+        newsletter: true,
+      },
+    }),
+  });
+});
+```
+
+Call the remote API directly:
+
+```ts
+const response = await request.get(
+  'https://practice-lms-test-automation.netlify.app/api/courses'
+);
+expect(response.ok()).toBeTruthy();
+```
+
+Assert admin headers:
+
+```ts
+await page.route('**/api/courses', async route => {
+  const request = route.request();
+  expect(request.headers().authorization).toBe('Bearer user-admin');
+  expect(request.headers()['x-portal-role']).toBe('admin');
+  await route.continue();
+});
 ```
