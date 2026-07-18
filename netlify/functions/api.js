@@ -436,22 +436,28 @@ const handleApi = async request => {
     }
   }
 
-  if (url.pathname === '/api/courses') {
-    if (method === 'GET') {
-      const includeDrafts = url.searchParams.get('includeDrafts') === 'true';
-      if (includeDrafts) requireAdmin(request);
+  if (url.pathname === '/api/courses' && method === 'GET') {
+    const courses = filterByQuery(data.courses, url, {
+      subject: (course, value) => course.subjectKey === value,
+      level: (course, value) => course.levelKey === value,
+      search: (course, value) => course.title.toLowerCase().includes(value.toLowerCase()),
+    }).filter(course => course.status === 'published');
+    return jsonResponse({ courses });
+  }
 
+  if (url.pathname === '/api/admin/courses') {
+    requireAdmin(request);
+
+    if (method === 'GET') {
       const courses = filterByQuery(data.courses, url, {
         subject: (course, value) => course.subjectKey === value,
         level: (course, value) => course.levelKey === value,
         search: (course, value) => course.title.toLowerCase().includes(value.toLowerCase()),
-      }).filter(course => includeDrafts || course.status === 'published');
+      });
       return jsonResponse({ courses });
     }
 
     if (method === 'POST') {
-      requireAdmin(request);
-
       const course = {
         id: nextId('course'),
         title: body.title,
@@ -468,6 +474,39 @@ const handleApi = async request => {
       data.courses.unshift(course);
       await saveData(store, data);
       return jsonResponse({ course });
+    }
+  }
+
+  if (segments[0] === 'api' && segments[1] === 'admin' && segments[2] === 'courses' && segments[3]) {
+    requireAdmin(request);
+
+    const course = data.courses.find(item => item.id === segments[3]);
+    if (!course) return errorResponse('Course not found.', 404);
+
+    if (method === 'PUT' && segments.length === 4) {
+      Object.assign(course, {
+        title: body.title,
+        subject: body.subject,
+        subjectKey: normalizeSubjectKey(body.subject),
+        level: body.level,
+        levelKey: normalizeLevelKey(body.level),
+        teacher: body.teacher,
+        description: body.description || '',
+      });
+      await saveData(store, data);
+      return jsonResponse({ course });
+    }
+
+    if (method === 'PATCH' && ['publish', 'unpublish'].includes(segments[4])) {
+      course.status = segments[4] === 'publish' ? 'published' : 'draft';
+      await saveData(store, data);
+      return jsonResponse({ course });
+    }
+
+    if (method === 'DELETE' && segments.length === 4) {
+      data.courses = data.courses.filter(item => item.id !== course.id);
+      await saveData(store, data);
+      return jsonResponse({ deleted: true, id: course.id });
     }
   }
 

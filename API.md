@@ -105,7 +105,7 @@ Missing `Authorization` returns `401`. A non-admin token or role returns `403`.
 Example:
 
 ```ts
-const response = await fetch('/api/courses?includeDrafts=true', {
+const response = await fetch('/api/admin/courses', {
   headers: {
     Authorization: 'Bearer user-admin',
     'X-Portal-Role': 'admin',
@@ -236,18 +236,17 @@ Used by: `data-testid="delete-user-button"`.
 
 ## Courses
 
-### `GET /api/courses?subject=&level=&search=&includeDrafts=`
+### `GET /api/courses?subject=&level=&search=`
 
-Returns published courses by default. Add `includeDrafts=true` for the admin catalog.
+Returns published courses for the public course catalog.
 
-Auth: public unless `includeDrafts=true`, which requires admin headers.
+Auth: public.
 
 Supported filters:
 
 - `subject`: `all`, `maths`, `science`, `english`, `history`
 - `level`: `all`, `beginner`, `intermediate`, `advanced`
 - `search`: case-insensitive match against course title
-- `includeDrafts`: `true` to include draft courses
 
 Success response:
 
@@ -271,9 +270,45 @@ Success response:
 }
 ```
 
-Used by: `courses.html`, `admin-courses.html`.
+Used by: `courses.html`.
 
-### `POST /api/courses`
+### `GET /api/admin/courses?subject=&level=&search=`
+
+Returns all courses for the admin catalog, including draft courses.
+
+Auth: requires admin headers.
+
+Supported filters:
+
+- `subject`: `all`, `maths`, `science`, `english`, `history`
+- `level`: `all`, `beginner`, `intermediate`, `advanced`
+- `search`: case-insensitive match against course title
+
+Success response:
+
+```json
+{
+  "courses": [
+    {
+      "id": "course-motion",
+      "title": "Science: Motion",
+      "subject": "Science",
+      "subjectKey": "science",
+      "level": "Beginner",
+      "levelKey": "beginner",
+      "teacher": "Taylor Green",
+      "description": "Forces, movement, and simple machines.",
+      "status": "draft",
+      "progress": 0,
+      "featured": false
+    }
+  ]
+}
+```
+
+Used by: `admin-courses.html`.
+
+### `POST /api/admin/courses`
 
 Creates a course, normally as a draft. It appears on the public Courses page after publishing.
 
@@ -314,7 +349,7 @@ Success response:
 
 Used by: `data-testid="admin-course-form"`.
 
-### `PUT /api/courses/{id}`
+### `PUT /api/admin/courses/{id}`
 
 Replaces course details.
 
@@ -352,7 +387,7 @@ Success response:
 
 Unknown courses return `404`.
 
-### `PATCH /api/courses/{id}/publish`
+### `PATCH /api/admin/courses/{id}/publish`
 
 Publishes a draft course.
 
@@ -371,7 +406,7 @@ Success response:
 
 Used by: `data-testid="publish-course-button"`.
 
-### `PATCH /api/courses/{id}/unpublish`
+### `PATCH /api/admin/courses/{id}/unpublish`
 
 Moves a published course back to draft.
 
@@ -390,7 +425,7 @@ Success response:
 
 Used by: `data-testid="publish-course-button"` when the button text is `Unpublish`.
 
-### `DELETE /api/courses/{id}`
+### `DELETE /api/admin/courses/{id}`
 
 Deletes a course.
 
@@ -700,7 +735,7 @@ expect(response.ok()).toBeTruthy();
 Assert admin headers:
 
 ```ts
-await page.route('**/api/courses', async route => {
+await page.route('**/api/admin/courses', async route => {
   const request = route.request();
   expect(request.headers().authorization).toBe('Bearer user-admin');
   expect(request.headers()['x-portal-role']).toBe('admin');

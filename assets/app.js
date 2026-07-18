@@ -429,22 +429,28 @@ const handleMockApi = async (path, options = {}) => {
     }
   }
 
-  if (url.pathname === '/api/courses') {
-    if (method === 'GET') {
-      const includeDrafts = url.searchParams.get('includeDrafts') === 'true';
-      if (includeDrafts) requireAdmin(options);
+  if (url.pathname === '/api/courses' && method === 'GET') {
+    const courses = filterByQuery(data.courses, url, {
+      subject: (course, value) => course.subjectKey === value,
+      level: (course, value) => course.levelKey === value,
+      search: (course, value) => course.title.toLowerCase().includes(value.toLowerCase()),
+    }).filter(course => course.status === 'published');
+    return apiResponse({ courses });
+  }
 
+  if (url.pathname === '/api/admin/courses') {
+    requireAdmin(options);
+
+    if (method === 'GET') {
       const courses = filterByQuery(data.courses, url, {
         subject: (course, value) => course.subjectKey === value,
         level: (course, value) => course.levelKey === value,
         search: (course, value) => course.title.toLowerCase().includes(value.toLowerCase()),
-      }).filter(course => includeDrafts || course.status === 'published');
+      });
       return apiResponse({ courses });
     }
 
     if (method === 'POST') {
-      requireAdmin(options);
-
       const course = {
         id: nextId('course'),
         title: body.title,
@@ -461,6 +467,39 @@ const handleMockApi = async (path, options = {}) => {
       data.courses.unshift(course);
       saveApiData(data);
       return apiResponse({ course });
+    }
+  }
+
+  if (segments[0] === 'api' && segments[1] === 'admin' && segments[2] === 'courses' && segments[3]) {
+    requireAdmin(options);
+
+    const course = data.courses.find(item => item.id === segments[3]);
+    if (!course) throw new Error('Course not found.');
+
+    if (method === 'PUT' && segments.length === 4) {
+      Object.assign(course, {
+        title: body.title,
+        subject: body.subject,
+        subjectKey: normalizeSubjectKey(body.subject),
+        level: body.level,
+        levelKey: normalizeLevelKey(body.level),
+        teacher: body.teacher,
+        description: body.description || '',
+      });
+      saveApiData(data);
+      return apiResponse({ course });
+    }
+
+    if (method === 'PATCH' && ['publish', 'unpublish'].includes(segments[4])) {
+      course.status = segments[4] === 'publish' ? 'published' : 'draft';
+      saveApiData(data);
+      return apiResponse({ course });
+    }
+
+    if (method === 'DELETE' && segments.length === 4) {
+      data.courses = data.courses.filter(item => item.id !== course.id);
+      saveApiData(data);
+      return apiResponse({ deleted: true, id: course.id });
     }
   }
 
@@ -944,7 +983,7 @@ const setupAdminCourses = () => {
 
   const loadCourses = async () => {
     try {
-      const { data } = await apiRequest('/api/courses?includeDrafts=true');
+      const { data } = await apiRequest('/api/admin/courses');
       tableBody.innerHTML = '';
       data.courses.forEach(course => tableBody.append(renderAdminCourseRow(course)));
     } catch (error) {
@@ -967,7 +1006,7 @@ const setupAdminCourses = () => {
     }
 
     try {
-      const { data } = await apiRequest('/api/courses', {
+      const { data } = await apiRequest('/api/admin/courses', {
         method: 'POST',
         body: { title, subject, level, teacher, description, status: 'draft' },
       });
@@ -991,7 +1030,7 @@ const setupAdminCourses = () => {
 
     try {
       if (deleteButton) {
-        await apiRequest(`/api/courses/${courseId}`, { method: 'DELETE' });
+        await apiRequest(`/api/admin/courses/${courseId}`, { method: 'DELETE' });
         row.remove();
         showMessage('admin-course-message', `${title} deleted.`, 'success');
         return;
@@ -999,7 +1038,7 @@ const setupAdminCourses = () => {
 
       const isPublishing = publishButton.textContent === 'Publish';
       const action = isPublishing ? 'publish' : 'unpublish';
-      const { data } = await apiRequest(`/api/courses/${courseId}/${action}`, { method: 'PATCH' });
+      const { data } = await apiRequest(`/api/admin/courses/${courseId}/${action}`, { method: 'PATCH' });
       row.replaceWith(renderAdminCourseRow(data.course));
       showMessage('admin-course-message', `${title} ${isPublishing ? 'published' : 'unpublished'}.`, 'success');
     } catch (error) {
