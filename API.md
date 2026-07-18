@@ -1,6 +1,6 @@
 # Student Portal Practice API
 
-This project is still a static HTML/CSS/JavaScript site. The API calls are practice endpoints implemented in `assets/app.js` with a localStorage-backed mock API fallback.
+This project is still a mostly static HTML/CSS/JavaScript site. On Netlify, the API calls are served by a Netlify Function at `/api/...` and persisted with Netlify Blobs. When opened directly from the filesystem or without a backend, `assets/app.js` keeps using a localStorage-backed mock API fallback.
 
 The browser tries each real `fetch('/api/...')` call first. If no backend or Playwright route handles the request, the local mock API handles it and persists state in `localStorage` under `studentPortalApiData`.
 

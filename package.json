@@ -1,0 +1,12 @@
+{
+  "name": "student-portal-pom-practice",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:function": "node --check netlify/functions/api.js"
+  },
+  "dependencies": {
+    "@netlify/blobs": "10.1.0"
+  }
+}
