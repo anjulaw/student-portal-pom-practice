@@ -835,8 +835,11 @@ const setupRegistration = () => {
         method: 'POST',
         body: { firstName, lastName, email, password, gradeLevel, learningStyle, newsletter },
       });
-      showMessage('registration-message', `Registration complete for ${firstName}. You can now sign in.`, 'success');
+      showMessage('registration-message', `Registration complete for ${firstName}. Redirecting to sign in...`, 'success');
       form.reset();
+      window.setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 350);
     } catch (error) {
       showMessage('registration-message', error.message || 'Registration failed.', 'error');
     }
