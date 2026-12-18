@@ -9,7 +9,7 @@
 <body>
   <main class="auth-page">
     <section class="auth-panel" aria-labelledby="registration-title">
-      <a class="brand" href="index.html" aria-label="Back to login">
+      <a class="brand" href="index.html" role="link" aria-label="Back to login">
         <span class="brand-mark">SP</span>
         <span>Student Portal Practice</span>
       </a>
@@ -17,21 +17,21 @@
       <h1 id="registration-title">Create your student account</h1>
       <p class="muted">This form includes required fields, grouped controls, and validation messages for POM practice.</p>
 
-      <form data-testid="registration-form" novalidate>
+      <form role="form" aria-label="Student registration" data-testid="registration-form" novalidate>
         <div class="form-grid">
           <div class="field">
             <label for="first-name">First name</label>
-            <input id="first-name" name="firstName" type="text" placeholder="Asha" data-testid="first-name-input">
+            <input id="first-name" name="firstName" type="text" role="textbox" placeholder="Asha" data-testid="first-name-input">
           </div>
 
           <div class="field">
             <label for="last-name">Last name</label>
-            <input id="last-name" name="lastName" type="text" placeholder="Perera" data-testid="last-name-input">
+            <input id="last-name" name="lastName" type="text" role="textbox" placeholder="Perera" data-testid="last-name-input">
           </div>
 
           <div class="field full">
             <label for="register-email">Email address</label>
-            <input id="register-email" name="email" type="email" placeholder="student@example.com" data-testid="registration-email-input">
+            <input id="register-email" name="email" type="email" role="textbox" placeholder="student@example.com" data-testid="registration-email-input">
           </div>
 
           <div class="field">
@@ -41,39 +41,39 @@
 
           <div class="field">
             <label for="grade-level">Grade level</label>
-            <select id="grade-level" name="gradeLevel" data-testid="grade-select">
-              <option value="">Choose grade</option>
-              <option value="grade-6">Grade 6</option>
-              <option value="grade-7">Grade 7</option>
-              <option value="grade-8">Grade 8</option>
-              <option value="grade-9">Grade 9</option>
+            <select id="grade-level" name="gradeLevel" role="combobox" data-testid="grade-select">
+              <option value="" role="option">Choose grade</option>
+              <option value="grade-6" role="option">Grade 6</option>
+              <option value="grade-7" role="option">Grade 7</option>
+              <option value="grade-8" role="option">Grade 8</option>
+              <option value="grade-9" role="option">Grade 9</option>
             </select>
           </div>
 
-          <fieldset class="field full">
-            <legend>Preferred learning style</legend>
+          <fieldset class="field full" role="radiogroup" aria-labelledby="learning-style-label">
+            <legend id="learning-style-label">Preferred learning style</legend>
             <div class="choice-row">
-              <label><input type="radio" name="learningStyle" value="visual" data-testid="visual-style-radio"> Visual</label>
-              <label><input type="radio" name="learningStyle" value="hands-on" data-testid="hands-on-style-radio"> Hands-on</label>
-              <label><input type="radio" name="learningStyle" value="reading" data-testid="reading-style-radio"> Reading</label>
+              <label><input type="radio" role="radio" name="learningStyle" value="visual" data-testid="visual-style-radio"> Visual</label>
+              <label><input type="radio" role="radio" name="learningStyle" value="hands-on" data-testid="hands-on-style-radio"> Hands-on</label>
+              <label><input type="radio" role="radio" name="learningStyle" value="reading" data-testid="reading-style-radio"> Reading</label>
             </div>
           </fieldset>
 
           <div class="field full">
-            <label><input id="newsletter" type="checkbox" name="newsletter" data-testid="newsletter-checkbox"> Send weekly learning updates</label>
+            <label><input id="newsletter" type="checkbox" role="checkbox" name="newsletter" data-testid="newsletter-checkbox"> Send weekly learning updates</label>
           </div>
 
           <div class="field full">
-            <label><input id="terms" type="checkbox" name="terms" data-testid="terms-checkbox"> I accept the student portal terms</label>
+            <label><input id="terms" type="checkbox" role="checkbox" name="terms" data-testid="terms-checkbox"> I accept the student portal terms</label>
           </div>
         </div>
 
-        <button type="submit" data-testid="register-button">Register</button>
+        <button type="submit" role="button" data-testid="register-button">Register</button>
         <p id="registration-message" class="message" role="status" data-testid="registration-message" hidden></p>
       </form>
 
       <div class="footer-links">
-        <a href="index.html" data-testid="back-to-login-link">Already have an account?</a>
+        <a href="index.html" role="link" data-testid="back-to-login-link">Already have an account?</a>
       </div>
     </section>
   </main>
