@@ -674,38 +674,19 @@ const setCurrentNav = () => {
   });
 };
 
-const getBackFallback = () => {
+const getBackDestination = () => {
   const fileName = window.location.pathname.split('/').pop() || 'index.html';
   const role = localStorage.getItem('portalRole');
 
-  const fallbackMap = {
-    'index.html': 'index.html',
-    'register.html': 'index.html',
-    'dashboard.html': 'index.html',
-    'admin-dashboard.html': 'index.html',
-    'admin-courses.html': 'admin-dashboard.html',
-    'manage-users.html': 'admin-dashboard.html',
-    'courses.html': 'dashboard.html',
-    'assignments.html': 'dashboard.html',
-    'profile.html': 'dashboard.html',
-  };
-
-  if (fileName === 'reports.html' || fileName === 'help.html') {
-    return role === 'admin' ? 'admin-dashboard.html' : 'dashboard.html';
+  if (['index.html', 'register.html', 'dashboard.html', 'admin-dashboard.html'].includes(fileName)) {
+    return 'index.html';
   }
 
-  return fallbackMap[fileName] || 'index.html';
-};
-
-const hasPracticeSiteReferrer = () => {
-  if (!document.referrer) return false;
-
-  try {
-    const referrerUrl = new URL(document.referrer);
-    return referrerUrl.pathname.includes('/student-portal-pom-practice/');
-  } catch {
-    return false;
+  if (role === 'admin' || (!role && ['admin-courses.html', 'manage-users.html'].includes(fileName))) {
+    return 'admin-dashboard.html';
   }
+
+  return 'dashboard.html';
 };
 
 const setupBackButton = () => {
@@ -717,7 +698,7 @@ const setupBackButton = () => {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'header-breadcrumb-back-button';
-  button.setAttribute('aria-label', 'Go back to previous page');
+  button.setAttribute('aria-label', getBackDestination() === 'index.html' ? 'Go back to login' : 'Go back to dashboard');
   button.setAttribute('data-back-button', '');
   button.setAttribute('data-testid', 'header-breadcrumb-back-button');
   button.setAttribute('data-tracking-id', 'HeaderBreadcrumb.Button.back');
@@ -731,12 +712,7 @@ const setupBackButton = () => {
   `;
 
   button.addEventListener('click', () => {
-    if (window.history.length > 1 && hasPracticeSiteReferrer()) {
-      window.history.back();
-      return;
-    }
-
-    window.location.href = getBackFallback();
+    window.location.href = getBackDestination();
   });
 
   container.prepend(button);
